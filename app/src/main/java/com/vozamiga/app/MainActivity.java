@@ -18,21 +18,21 @@ public class MainActivity extends Activity {
  LinearLayout body=new LinearLayout(this);body.setOrientation(1);body.setPadding(dp(22),dp(24),dp(22),dp(28));scroll.addView(body);setContentView(scroll);
  scroll.setOnApplyWindowInsetsListener((v,in)->{body.setPadding(dp(22)+in.getSystemWindowInsetLeft(),dp(24)+in.getSystemWindowInsetTop(),dp(22)+in.getSystemWindowInsetRight(),dp(28)+in.getSystemWindowInsetBottom());return in;});
  ImageView icon=new ImageView(this);icon.setImageResource(R.drawable.ic_voice);LinearLayout.LayoutParams ip=new LinearLayout.LayoutParams(dp(80),dp(80));ip.gravity=Gravity.CENTER;body.addView(icon,ip);
- TextView title=label("VozAmiga",34,WHITE);title.setTypeface(null,Typeface.BOLD);title.setGravity(Gravity.CENTER);body.addView(title);
+ TextView title=label("Cristian VozAmiga",30,WHITE);title.setTypeface(null,Typeface.BOLD);title.setGravity(Gravity.CENTER);body.addView(title);
  TextView sub=label("Escucha tus mensajes. Sin barreras.",17,MUTED);sub.setGravity(Gravity.CENTER);body.addView(sub);
  status=label("",17,WHITE);body.addView(status);
  button(body,"1 • Activar lector de WhatsApp",RED,()->launch(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
  button(body,"2 • Abrir WhatsApp",0xff246b50,()->{Intent i=getPackageManager().getLaunchIntentForPackage("com.whatsapp");if(i==null)i=getPackageManager().getLaunchIntentForPackage("com.whatsapp.w4b");if(i!=null)launch(i);else Toast.makeText(this,"WhatsApp no está instalado",Toast.LENGTH_LONG).show();});
- button(body,"🔊 Escuchar instrucciones",0xff303644,()->speech.speak("Bienvenido a VozAmiga. Primero activa el lector en Accesibilidad. Luego abre una conversación de WhatsApp. Toca el botón rojo para escuchar el último mensaje escrito visible. Mantén presionado para detener."));
+ button(body,"🔊 Escuchar instrucciones",0xff303644,()->speech.speak("Bienvenido a Cristian VozAmiga. Activa el lector en Accesibilidad. Abre una conversación de WhatsApp. Toca el botón rojo y después toca el mensaje que deseas escuchar. Mantén presionado el botón rojo para detener."));
  button(body,"📋 Escuchar texto copiado",0xff303644,()->{ClipboardManager cm=(ClipboardManager)getSystemService(CLIPBOARD_SERVICE);ClipData clip=cm.getPrimaryClip();if(clip!=null&&clip.getItemCount()>0){CharSequence t=clip.getItemAt(0).getText();if(t!=null&&!t.toString().trim().isEmpty()){speech.speak(t.toString());return;}}speech.speak("No hay texto copiado. Copia primero el mensaje en WhatsApp.");});
- body.addView(label("Tu voz",22,WHITE));voiceStatus=label("Cargando voces…",15,MUTED);body.addView(voiceStatus);
+ body.addView(label("Tu voz",22,WHITE));body.addView(label("Voces gratuitas de Android. La voz de ChatGPT requiere un servicio de pago independiente.",14,MUTED));voiceStatus=label("Cargando voces…",15,MUTED);body.addView(voiceStatus);
  body.addView(label("Motor de voz",15,MUTED));engineSpinner=spinner(body);
  body.addView(label("Voz en español (sin conexión)",15,MUTED));voiceSpinner=spinner(body);
  button(body,"🔊 Probar voz",RED,()->speech.speak("Hola, soy tu voz amiga. Ahora puedes escuchar tus mensajes de WhatsApp, con calma y claridad."));
  button(body,"Ajustes y descarga de voces",0xff303644,()->launch(new Intent("com.android.settings.TTS_SETTINGS")));
  body.addView(label("Velocidad de lectura",16,MUTED));SeekBar rate=new SeekBar(this);rate.setMax(80);rate.setProgress(Math.round((Speech.prefs(this).getFloat("rate",.95f)-.6f)*100));body.addView(rate);
  rate.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){public void onProgressChanged(SeekBar b,int p,boolean user){if(user)Speech.prefs(MainActivity.this).edit().putFloat("rate",.6f+p/100f).apply();}public void onStartTrackingTouch(SeekBar b){}public void onStopTrackingTouch(SeekBar b){}});
- body.addView(label("Privacidad: no guardamos tus mensajes. Solo se examinan los textos visibles al pulsar el botón. También puedes compartir texto con VozAmiga.",14,MUTED));reloadSpeech();}
+ body.addView(label("Privacidad: no guardamos tus mensajes. Solo se examinan los textos visibles al pulsar el botón. También puedes compartir o seleccionar texto y elegir Escuchar con Cristian VozAmiga.",14,MUTED));reloadSpeech();}
  private void reloadSpeech(){if(speech!=null)speech.close();populating=true;speech=new Speech(this,this::loadOptions);}
  private void loadOptions(){populating=true;engineSpinner.setOnItemSelectedListener(null);voiceSpinner.setOnItemSelectedListener(null);
  List<String> names=new ArrayList<>(),ids=new ArrayList<>();names.add("Motor predeterminado");ids.add("");
